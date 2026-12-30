@@ -19,7 +19,7 @@ tools, a hook, a function — rather than by an instruction in the prompt.
 | Vision | the goal | written by a person, rarely; for the loop itself the vision is its own method | — |
 | Owner | what to move, what to merge, whom to hand work to, when to escalate | read-only tools; prints **one** move per run, a script executes it | every 2 h |
 | Beat | hands out ready work | the same script, no model call | every 10 min |
-| Lines | one backlog item → one pull request | five lines on models from four providers; non-primary models run code-only; an item is claimed by a lease | every 5 h |
+| Lines | one backlog item → one pull request | six lines on models from two providers; two of them take code-only items and never touch the live system; an item is claimed by a lease | every 2 h |
 | Critic | is this diff good enough | merges only on approval, green CI and no conflict, pinned to the reviewed commit; on a person's pull request it only advises | per PR |
 | Convergence | which gap to close next | no write tools at all; three possible moves; runs only on an empty queue, at most daily | ≤ daily |
 | Watcher | does the capability work on the live system | read-only token; four verdicts, including "a precondition was missing" | per project |

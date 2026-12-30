@@ -257,13 +257,6 @@
   }
 }
 
-/* /news/: the list below brings its own top rule */
-.dt-prose h2.dt-news-next {
-  margin-block-start: 3.5rem;
-  padding-block-start: 0;
-  border-block-start: 0;
-}
-
 /* the one solid call to action, for places outside PartnerCta (home hero) */
 .dt-btn {
   display: inline-flex;
@@ -478,7 +471,7 @@ html.dt-lightbox-open { overflow: hidden; }
 .dt-lvl.red { --dt-lvl: oklch(0.58 0.19 27); }
 .dt-prose .dt-slide .dt-stack { margin-block: 0; }
 
-/* commits per month: bars whose height is the value over the largest month (262) */
+/* commits per month: bars whose height is the value over the largest month (1,166) */
 .dt-prose .dt-bars { margin-block: 1.75rem 0; margin-inline: 0; }
 .dt-prose .dt-bars figcaption {
   margin-block-end: 0.75rem;
@@ -487,7 +480,7 @@ html.dt-lightbox-open { overflow: hidden; }
 }
 .dt-prose .dt-bars ol {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   align-items: end;
   gap: 0.75rem;
   block-size: 10rem;
@@ -512,7 +505,7 @@ html.dt-lightbox-open { overflow: hidden; }
 .dt-prose .dt-bars li b::after {
   content: '';
   display: block;
-  block-size: calc(var(--v) / 262 * 7rem);
+  block-size: calc(var(--v) / 1166 * 7rem);
   margin-block-start: 0.25rem;
   background: var(--dt-ice);
   border-radius: 0.125rem 0.125rem 0 0;

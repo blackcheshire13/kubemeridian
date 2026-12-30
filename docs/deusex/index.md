@@ -1,7 +1,7 @@
 ---
 title: deusex — an autonomous development loop
 description: deusex is an autonomous development loop. AI agents plan, write, review and merge code on a schedule; a person decides the concept. It builds ICE.
-updated: 2026-11-13
+updated: 2026-12-30
 ---
 
 # deusex
@@ -68,12 +68,15 @@ else was started by a person — also with AI help, but on human initiative.
 </div>
 
 The loop's share of ICE's merges grew from **25%** in the week of 14 September to **83–100%**
-in each week since; deusex itself went from 12% to 74–78% once it became its own project.
+in each week up to 18 October; deusex itself went from 12% to 74–78% once it became its own project.
 About half of the loop's merges in the last 30 days came from models other than the
 primary one. The loop's own code is 34 scripts — and more lines of tests than of code,
 1,226 test functions.
 
-One target is still missed: the loop does not find enough of its own work. A person still
+**In December the share fell to 13%:** 134 of ICE's 1,022 merges. The loop did not stop; the engineer
+moved most of the work on ICE into sessions run by hand, also with AI.
+
+In October one target was missed: the loop does not find enough of its own work. A person still
 files about half of deusex's backlog.
 
 ## What is not there yet
@@ -83,7 +86,6 @@ files about half of deusex's backlog.
   instead of questions to a person, a spending ceiling — exists only on paper.
 - Pauses and daily budgets are not yet separated per project.
 - Token cost is measured only for the workers whose session logs the loop can read (since 25 October).
-- The UI-testing role is written and switched off.
 
 ## What it builds
 

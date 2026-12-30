@@ -1,7 +1,7 @@
 ---
 title: About — Artur Stepanchenko
-description: Artur Stepanchenko, DevOps and platform engineer. Builds ICE, Kubernetes security fixes as pull requests, and takes contract work on Kubernetes platforms.
-updated: 2026-11-13
+description: Artur Stepanchenko, DevOps and platform engineer. Builds ICE, one system for Kubernetes security tools, and takes contract work on Kubernetes platforms.
+updated: 2026-12-30
 ---
 
 # About
@@ -37,10 +37,10 @@ same problem in production comes back twice, I write a tool for it.
 
 ## What I'm building
 
-- **[ICE](/ice/)** — Kubernetes security fixes as pull requests. It turns findings and drift
-  into GitOps pull requests a person approves, and keeps a case open until a new measurement
-  shows the fix worked. In development; a [free pilot](/ice/design-partners) is open to up to
-  five teams.
+- **[ICE](/ice/)** — one system for your Kubernetes security tools. It connects scanners, sensors
+  and policy engines, turns what it can fix into pull requests a person approves, and keeps a case
+  open until a new measurement shows the fix worked. In development: here is the
+  [roadmap](/ice/roadmap). A [free pilot](/ice/design-partners) is open to up to five teams.
 - **[deusex](/deusex/)** — an autonomous development loop that plans, builds, reviews and
   merges code on a schedule and stops only at the decisions people have not handed over.
   It develops ICE, and itself.

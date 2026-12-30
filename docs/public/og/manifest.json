@@ -5,7 +5,7 @@
     "kicker": "devopstech · ICE",
     "accent": "#2675a9",
     "mark": "ice",
-    "title": "Kubernetes security fixes as pull requests.",
+    "title": "One system for your Kubernetes security tools.",
     "sub": "ICE · for teams without a security engineer"
   },
   "ice": {
@@ -13,7 +13,7 @@
     "kicker": "devopstech · ICE",
     "accent": "#2675a9",
     "title": "ICE",
-    "sub": "Kubernetes security fixes as GitOps pull requests",
+    "sub": "One system for your Kubernetes security tools",
     "mark": "ice"
   },
   "ice-how-it-works": {
@@ -22,6 +22,14 @@
     "accent": "#2675a9",
     "title": "How ICE works",
     "sub": "Operator, agent, trust path, posture and responses",
+    "mark": "ice"
+  },
+  "ice-roadmap": {
+    "slug": "ice-roadmap",
+    "kicker": "devopstech · ICE",
+    "accent": "#2675a9",
+    "title": "ICE roadmap",
+    "sub": "What is done, what is next",
     "mark": "ice"
   },
   "ice-design-partners": {

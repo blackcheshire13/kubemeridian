@@ -3,7 +3,7 @@ import LoopRail from './LoopRail.vue';
 
 const steps = [
   { label: 'Plan', detail: 'The owner reads the board and prints one move. It has no write tools; a script carries the move out.' },
-  { label: 'Build', detail: 'Five lines on models from four providers each take one item and open a pull request.' },
+  { label: 'Build', detail: 'Six lines on models from two providers each take one item and open a pull request.' },
   { label: 'Judge', detail: 'A critic reads the diff. Merging needs its approval, green CI and the exact commit it reviewed.' },
   { label: 'Merge policy', detail: 'Written in code, not in a prompt: zero checks means “still running”, never “passed”.' },
   { label: 'Concept', detail: 'Changes to the method itself, or anything the critic is unsure of, wait for a person.', gate: true },

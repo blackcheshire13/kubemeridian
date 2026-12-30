@@ -1,7 +1,7 @@
 ---
 title: ICE pilot — eight weeks on your cluster, free
 description: A free eight-week ICE pilot for up to five teams. Who it fits, what you get and commit to, what leaves your cluster, and a short application.
-updated: 2026-11-13
+updated: 2026-12-30
 ---
 
 # Free pilot: ICE on your cluster for eight weeks
@@ -32,7 +32,8 @@ gets built next.</p>
   scanner-only mode: scans and findings, no pull requests.
 - **GitOps on GitLab only.** The GitLab flow passes tests but has not been seen on a live
   cluster yet.
-- **Several teams or customers in one installation.** There is no multi-tenancy yet.
+- **Several customers in one installation.** Isolation of projects passes tests but has not been
+  seen on a live installation yet.
 - **You want a hosted service.** ICE runs in your cluster; nothing is hosted for you.
 
 ## What you get
@@ -40,7 +41,7 @@ gets built next.</p>
 - **Fixes as pull requests on your estate, early** — findings and drift become pull
   requests you review, and a case closes only when a new measurement shows the fix worked.
 - **A direct line to the engineer building it.** Your feedback goes straight into the
-  backlog.
+  backlog; the order of work is in the [roadmap](/ice/roadmap).
 - **A say in what gets built next.** Capabilities move from *tested* to *live* on clusters
   like yours — that is exactly what the pilot is for.
 
@@ -63,17 +64,18 @@ gets built next.</p>
 ## What leaves your cluster, and what can change it
 
 - The agent runs inside your cluster with `list` on workloads, network policies, config
-  maps, mesh policies and policy reports — **no secrets, no exec, no port-forward, no
-  writes** — and sends facts out. ICE never holds a kubeconfig for your clusters.
-- The operator can write only to ICE's own resources. Every change to your workloads is a
+  maps, mesh policies and policy reports — **no secrets, no exec, no port-forward** — and sends
+  facts out. It can write only its own report and signed statement, and only if you allow it.
+  ICE never holds a kubeconfig for your clusters.
+- The operator can write only ICE's own resources and its alert rules. Every change to your workloads is a
   **pull request to your GitOps repository** that you merge and your pipeline applies. You
-  approve each one — the only exception is a trap response, and only if you opt in.
+  approve each one. Two exceptions exist, a response to a decoy and the autonomous mode, and both
+  are off until you switch them on.
 - To confirm a merge was deployed, the operator reads Argo CD `Application` status
   (`get` and `list`, nothing else).
-- The optional model has no tools, PII redaction cannot be turned off, and the provider
-  address has to be allow-listed by whoever runs the installation. The MCP interface is
-  read-only and off by default.
-- One installation is one trust domain; there is no multi-tenancy yet.
+- The language model is optional. Personal data is masked before each call, the masking cannot be
+  switched off, and whoever runs the installation sets the allowed provider addresses.
+- The MCP interface for AI assistants is off by default and cannot approve or apply a change.
 
 ## What it needs
 
@@ -82,9 +84,9 @@ gets built next.</p>
 | Kubernetes (managed or bare-metal) | yes |
 | A GitOps repository on GitHub | yes — GitLab is tested, not yet live |
 | Argo CD | to let ICE confirm a merge was deployed (tested, not yet live) |
-| Image scans in CI (Trivy or Grype) | for vulnerability findings |
+| Image scans, inside the cluster or in CI (Trivy or Grype) | for vulnerability findings |
 | Falco or Tetragon | for runtime signals |
-| Prometheus and Alertmanager, Kyverno, Istio or Linkerd | optional — each adds detectors or posture facts |
+| Prometheus and Alertmanager, Loki, Kyverno or Gatekeeper, Istio or Linkerd, Cloudflare | optional — each adds detectors or posture facts |
 
 ## Apply {#apply}
 
