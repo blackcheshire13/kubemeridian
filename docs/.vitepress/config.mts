@@ -102,14 +102,15 @@ export default defineConfigWithTheme<SiteTheme>({
     logo: { light: '/ice-mark.svg', dark: '/ice-mark-dark.svg', alt: 'ICE logo' },
     siteTitle: 'ICE',
     nav: [
-      { text: 'ICE', link: '/ice/', activeMatch: '^/ice/' },
+      { text: 'ICE', link: '/ice/', activeMatch: '^/ice/(?!roadmap)' },
+      { text: 'Roadmap', link: '/ice/roadmap', activeMatch: '^/ice/roadmap' },
       { text: 'News', link: '/news/', activeMatch: '^/news/' },
       { text: 'Blog', link: '/blog/', activeMatch: '^/blog/' },
       { text: 'About', link: '/about' },
     ],
     footer: {
       message:
-        'ICE is built by <a href="/deusex/">deusex</a> · <a href="/news/">News</a> · <a href="/blog/">Blog</a> · <a href="/feed.xml">RSS</a> · <a href="https://www.linkedin.com/in/black-cmd-devops">LinkedIn</a> · <a href="https://github.com/blackcheshire13">GitHub</a> · <a href="/kubemeridian">KubeMeridian</a> (archived)',
+        'ICE is built by <a href="/deusex/">deusex</a> · <a href="/ice/roadmap">Roadmap</a> · <a href="/news/">News</a> · <a href="/blog/">Blog</a> · <a href="/feed.xml">RSS</a> · <a href="https://www.linkedin.com/in/black-cmd-devops">LinkedIn</a> · <a href="https://github.com/blackcheshire13">GitHub</a> · <a href="/kubemeridian">KubeMeridian</a> (archived)',
       copyright: '© 2026 devopstech · devopstech.net',
     },
     // no site search until the ICE documentation section exists; it will search that

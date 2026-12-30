@@ -1,8 +1,8 @@
 <script setup lang="ts">
 // Home of ICE. One container (--dt-container between --dt-gutter, as every other page), one
 // vertical rhythm (--dt-section-gap between sections), one type scale (--dt-h1/--dt-h2),
-// one primary action. Sections: hero, where ICE stands, how a case closes, who builds ICE,
-// news, blog, pilot.
+// one primary action. Sections: hero, where ICE stands, how a case closes, roadmap, who builds
+// ICE, news, blog, pilot.
 import { data as posts } from '../posts.data';
 import NewsList from './NewsList.vue';
 import IceLoop from './IceLoop.vue';
@@ -15,10 +15,11 @@ const latest = posts.slice(0, 4);
     <header class="intro">
       <div class="intro-main">
         <p class="kicker"><strong>ICE</strong> · for teams without a security engineer</p>
-        <h1>Kubernetes security fixes as pull requests.</h1>
+        <h1>One system for your Kubernetes security tools.</h1>
         <p class="lede">
-          ICE turns security findings into pull requests with the fix. You approve and
-          merge them; a case closes only after ICE checks the cluster again.
+          ICE connects the scanners, sensors and policy tools you run, shows what each one covers,
+          and turns what it can fix into pull requests you approve. A case closes only after ICE
+          checks the cluster again.
         </p>
         <div class="actions">
           <a class="dt-btn" href="/ice/design-partners">Apply for a free pilot</a>
@@ -30,23 +31,23 @@ const latest = posts.slice(0, 4);
         <a href="/ice/#what-it-looks-like">
           <!-- the console in the site's theme; on a phone, the one card that matters instead of a blur -->
           <picture class="dt-light-only">
-            <source media="(width <= 40em)" type="image/webp" srcset="/screenshots/ice/action-approval-card.webp" width="816" height="233" />
-            <source media="(width <= 40em)" srcset="/screenshots/ice/action-approval-card.png" width="816" height="233" />
+            <source media="(width <= 40em)" type="image/webp" srcset="/screenshots/ice/action-approval-card.webp" width="716" height="1218" />
+            <source media="(width <= 40em)" srcset="/screenshots/ice/action-approval-card.png" width="716" height="1218" />
             <source type="image/webp" srcset="/screenshots/ice/action-approval.webp" />
             <img
               src="/screenshots/ice/action-approval.png"
-              alt="ICE console: a proposed remediation waiting for approval, with Approve and Deny"
+              alt="ICE console: a fix for a failed requirement waiting for approval, with the evidence, Approve and Deny"
               width="1440"
               height="836"
             />
           </picture>
           <picture class="dt-dark-only">
-            <source media="(width <= 40em)" type="image/webp" srcset="/screenshots/ice/action-approval-card-dark.webp" width="816" height="233" />
-            <source media="(width <= 40em)" srcset="/screenshots/ice/action-approval-card-dark.png" width="816" height="233" />
+            <source media="(width <= 40em)" type="image/webp" srcset="/screenshots/ice/action-approval-card-dark.webp" width="716" height="1218" />
+            <source media="(width <= 40em)" srcset="/screenshots/ice/action-approval-card-dark.png" width="716" height="1218" />
             <source type="image/webp" srcset="/screenshots/ice/action-approval-dark.webp" />
             <img
               src="/screenshots/ice/action-approval-dark.png"
-              alt="ICE console in its dark theme: a proposed remediation waiting for approval, with Approve and Deny"
+              alt="ICE console in its dark theme: a fix for a failed requirement waiting for approval, with the evidence, Approve and Deny"
               width="1440"
               height="836"
             />
@@ -59,11 +60,11 @@ const latest = posts.slice(0, 4);
     <section class="stats" aria-label="Where ICE stands">
       <dl>
         <div>
-          <dt>16</dt>
-          <dd>of 91 capabilities work on a live cluster</dd>
+          <dt>31</dt>
+          <dd>of 230 capabilities have been seen working on a live cluster</dd>
         </div>
         <div>
-          <dt>71</dt>
+          <dt>193</dt>
           <dd>more pass tests but have not been seen on a cluster yet</dd>
         </div>
         <div>
@@ -72,7 +73,7 @@ const latest = posts.slice(0, 4);
         </div>
       </dl>
       <p class="asof">
-        As of 13 November 2026, from ICE's capability register.
+        As of 30 December 2026, from ICE's capability register.
         <a href="/ice/#status">What live and tested mean</a>
       </p>
     </section>
@@ -82,15 +83,15 @@ const latest = posts.slice(0, 4);
         <div class="copy">
           <h2 id="loop-h">A fix counts only after the cluster is checked again</h2>
           <p class="pitch">
-            ICE collects findings from your scanners, runtime sensors and policy tools. For a problem it
-            can fix, it prepares the change and shows it to a person. Approving opens a pull request in
+            Scanners, runtime sensors and policy tools report to ICE as modules. For a problem it can fix,
+            ICE prepares the change and shows it to a person. Approving opens a pull request in
             your GitOps repository, and your pipeline applies it. The case stays open until ICE measures
             the cluster again after the merge.
           </p>
           <ul class="facts">
-            <li>ICE cannot change your workloads directly: the operator has no write rights outside its own resources</li>
+            <li>ICE cannot change your workloads directly: the operator writes only ICE's own resources and its alert rules</li>
             <li>If a check could not run, ICE shows <em>not measured</em>, never <em>clean</em></li>
-            <li>One alert does not trigger a response: three different detectors have to agree</li>
+            <li>One alert does not trigger a response: three different detectors have to agree, unless something touched a decoy</li>
           </ul>
           <p class="dt-next"><a href="/ice/how-it-works">How ICE works</a></p>
         </div>
@@ -98,14 +99,40 @@ const latest = posts.slice(0, 4);
       </div>
     </section>
 
+    <section class="block" aria-labelledby="roadmap-h">
+      <h2 id="roadmap-h">What comes next</h2>
+      <ol class="stages">
+        <li>
+          <p class="when">Now</p>
+          <h3>Modules</h3>
+          <p>Connect, change, upgrade and remove a security tool from the console, and see proof that it works.</p>
+        </li>
+        <li>
+          <p class="when">Next</p>
+          <h3>The language model</h3>
+          <p>A model that works with the modules through ICE, inside limits you set.</p>
+        </li>
+        <li>
+          <p class="when">Then</p>
+          <h3>Industry extensions</h3>
+          <p>Rules for one industry on an unchanged core. Canton validators and iGaming come first.</p>
+        </li>
+      </ol>
+      <p class="pitch">
+        The first public release is a separate track: the agent alone, under Apache-2.0, with a check that
+        needs no database, sign-in or model.
+      </p>
+      <p class="dt-next"><a href="/ice/roadmap">The full roadmap</a></p>
+    </section>
+
     <section class="block" aria-labelledby="built-h">
       <h2 id="built-h">Who builds ICE</h2>
       <p class="pitch">
-        One engineer, <a href="/about">Artur Stepanchenko</a>, with <a href="/deusex/">deusex</a>, an
-        autonomous development loop: AI agents on models from four providers write, review and merge
-        code on a schedule, and the engineer sets the goal and decides disputed changes. From
-        19 October to 5 November, 88% of ICE's merges came from the loop, with a 33-minute median from
-        opened to merged. The weak spot: every product decision rests with one person.
+        One engineer, <a href="/about">Artur Stepanchenko</a>, with AI models. Some of the work goes to
+        <a href="/deusex/">deusex</a>, an autonomous development loop that writes, reviews and merges code
+        on a schedule. In December ICE merged 1,022 pull requests: 134 came from the loop, and most of the
+        rest from sessions the engineer ran with AI. The weak spot: every product decision rests with one
+        person.
       </p>
       <p class="dt-next"><a href="/deusex/">How deusex works</a></p>
     </section>
@@ -327,6 +354,36 @@ a:hover { text-decoration-thickness: 2px; }
   border-radius: var(--dt-radius-card);
 }
 
+/* the roadmap's three stages, in order: the first one is in work */
+.stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem 2.5rem;
+  margin-block: 0 2rem;
+  margin-inline: 0;
+  padding: 0;
+  list-style: none;
+}
+.stages li {
+  padding-block-start: 1.25rem;
+  border-block-start: 0.1875rem solid var(--dt-rule);
+}
+.stages li:first-child { border-block-start-color: var(--dt-ice); }
+.stages p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--dt-ink-2);
+}
+.stages .when { font-size: 0.875rem; }
+.stages h3 {
+  margin-block: 0.25rem 0.5rem;
+  margin-inline: 0;
+  font-size: var(--dt-h3);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
 .posts {
   list-style: none;
   margin: 0;
@@ -391,8 +448,9 @@ a:hover { text-decoration-thickness: 2px; }
   .intro,
   .two { grid-template-columns: minmax(0, 1fr); }
 }
-/* the three facts stack below 44rem of page (768px at the default font) */
+/* the three facts and the three stages stack below 44rem of page (768px at the default font) */
 @container hub (inline-size < 44rem) {
+  .stages { grid-template-columns: minmax(0, 1fr); }
   .stats dl { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .stats dd { max-inline-size: none; }
 }

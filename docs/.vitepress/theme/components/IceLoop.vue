@@ -2,7 +2,7 @@
 import LoopRail from './LoopRail.vue';
 
 const steps = [
-  { label: 'Observe', detail: 'A read-only agent and your CI scans report facts out of the cluster.' },
+  { label: 'Observe', detail: 'The agent and the image scans report facts out of the cluster.' },
   { label: 'Detect', detail: 'Packs turn facts into findings — only if each says what to do, who does it and why it is sure.' },
   { label: 'Decide', detail: 'A person approves a deterministic, digest-pinned change.', gate: true },
   { label: 'Deliver', detail: 'The operator opens a pull request in your GitOps repository.' },

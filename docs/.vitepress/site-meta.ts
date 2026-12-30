@@ -10,7 +10,7 @@ import { KM_LAST_RELEASE, isKubeMeridianPage } from './kubemeridian.mjs';
 export const SITE = 'https://devopstech.net';
 export const SITE_TITLE = 'devopstech';
 export const SITE_DESCRIPTION =
-  'ICE turns Kubernetes security findings into GitOps pull requests you approve and closes a case only after the cluster is measured again. Built with deusex, an autonomous development loop.';
+  'ICE connects your Kubernetes security tools, shows what each one covers and turns what it can fix into pull requests you approve. Built with deusex, an autonomous development loop.';
 
 const OG_DIR = join(DOCS, 'public', 'og');
 
@@ -50,6 +50,7 @@ const PRODUCT: Record<string, Record<string, unknown>> = {
   'deusex/index.md': { '@type': 'Thing', name: 'deusex' },
   'ice/how-it-works.md': { '@type': 'Thing', name: 'ICE' },
   'deusex/method.md': { '@type': 'Thing', name: 'deusex' },
+  'ice/roadmap.md': { '@type': 'Thing', name: 'ICE' },
   'ice/design-partners.md': { '@type': 'Thing', name: 'ICE' },
   'ice/presentation.md': { '@type': 'Thing', name: 'ICE' },
 };

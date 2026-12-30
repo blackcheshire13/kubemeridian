@@ -3,15 +3,10 @@
 import { computed } from 'vue';
 import { NEWS, newsId } from '../../news.mjs';
 
-const props = withDefaults(defineProps<{ planned?: boolean; limit?: number; compact?: boolean }>(), {
-  planned: false,
-  compact: false,
-});
+const props = withDefaults(defineProps<{ limit?: number; compact?: boolean }>(), { compact: false });
 
 const items = computed(() =>
-  NEWS.filter((n) => (n.status === 'planned') === props.planned)
-    .slice(0, props.limit ?? NEWS.length)
-    .map((n) => ({ ...n, id: newsId(n) })),
+  NEWS.slice(0, props.limit ?? NEWS.length).map((n) => ({ ...n, id: newsId(n) })),
 );
 
 const fmt = (iso: string) =>

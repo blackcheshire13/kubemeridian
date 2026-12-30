@@ -1,9 +1,9 @@
 ---
 layout: page
-title: ICE — Kubernetes security fixes as pull requests
+title: ICE — one system for your Kubernetes security tools
 titleTemplate: false
-description: ICE turns Kubernetes security findings into GitOps pull requests you approve and closes a case only after the cluster is measured again. Apache-2.0 at release.
-updated: 2026-11-13
+description: ICE connects your scanners, sensors and policy tools, shows what each one covers and turns what it can fix into pull requests you approve.
+updated: 2026-12-30
 ---
 
 <HubHome />
